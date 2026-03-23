@@ -1,15 +1,93 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мое приложение</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-<h1>Добро пожаловать в мое Flask приложение. Тут использую тег < h ></h1>
-<p>Это приложение, созданное с использованием Flask.Тут использую тег < p > </p>
-<p>И все центрированно</p>
-<img src="{{ url_for('static', filename='images/img.png') }}" alt="Пример изображения">
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<section id="about">
+    <h2>Обо мне</h2>
+    <p></p>
+    <img src="{{ url_for('static', filename='images/img.png') }}" alt="Мое фото" class="profile-img">
+    <p>Привет! Меня зовут <strong>Андрей</strong>. Я изучаю веб-разработку и базы данных.</p>
+    <p>Мои основные интересы: <em>Python, Flask, SQL, HTML, CSS, JavaScript</em>.</p>
+</section>
+
+<section id="skills">
+    <h2>Мои навыки</h2>
+    <ul>
+        <li>Python разработка</li>
+        <li>Flask</li>
+        <li>PostgreSQL и SQL</li>
+        <li>HTML5 и CSS3</li>
+        <li>Git и GitHub</li>
+    </ul>
+</section>
+
+<section id="progress">
+    <h2>Прогресс обучения</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Дисциплина</th>
+            <th>Python</th>
+            <th>Flask</th>
+            <th>SQL</th>
+            <th>HTML/CSS</th>
+            <th>Git</th>
+            <th>JavaScript</th>
+            <th>Docker</th>
+            <th>PostgreSQL</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><strong>Выполнение темы (%)</strong></td>
+            <td>85%</td>
+            <td>70%</td>
+            <td>75%</td>
+            <td>60%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td><strong>Выполнение ДЗ (%)</strong></td>
+            <td>90%</td>
+            <td>65%</td>
+            <td>80%</td>
+            <td>55%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td><strong>Комментарии</strong></td>
+            <td>Уверенно</td>
+            <td>В процессе</td>
+            <td>Хорошо</td>
+            <td>Изучаю</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td><strong>Оценка</strong></td>
+            <td>Отлично</td>
+            <td>Хорошо</td>
+            <td>Хорошо</td>
+            <td>Удовл.</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td><strong>Третья тема</strong></td>
+            <td colspan="8">В процессе изучения JavaScript и React</td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}

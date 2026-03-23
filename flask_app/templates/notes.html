@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Дневник программиста{% endblock %}
+
+{% block content %}
+<section id="diary">
+    <h2>Дневник программиста</h2>
+
+    <form method="POST" action="{{ url_for('diary') }}">
+        <div class="form-group">
+            <label for="title">Заголовок записи:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="subtitle">Подзаголовок:</label>
+            <input type="text" id="subtitle" name="subtitle">
+        </div>
+
+        <div class="form-group">
+            <label for="text">Текст записи:</label>
+            <textarea id="text" name="text" rows="5" required></textarea>
+        </div>
+
+        <button type="submit">Добавить запись</button>
+    </form>
+
+    <div class="notes-list">
+        <h3>Мои записи</h3>
+        {% if notes %}
+        {% for note in notes %}
+        <div class="note">
+            <h4>{{ note.title }}</h4>
+            {% if note.subtitle %}
+            <h5>{{ note.subtitle }}</h5>
+            {% endif %}
+            <p>{{ note.text }}</p>
+            <small>ID: {{ note.id }}</small>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>Записей пока нет. Добавьте первую запись!</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

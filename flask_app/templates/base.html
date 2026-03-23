@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Мой блог{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Мой блог о достижениях и навыках</h1>
+  <nav>
+    <ul>
+      <li><a href="{{ url_for('home') }}">Главная</a></li>
+      <li><a href="{{ url_for('diary') }}">Дневник программиста</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p>&copy; 2026 Мой блог. Все права защищены.</p>
+</footer>
+</body>
+</html>
